@@ -340,7 +340,7 @@
       border-radius: var(--radius-xl);
       overflow: hidden;
       background: linear-gradient(135deg, #dce8d7 0%, #eaf1e7 100%);
-      aspect-ratio: 4 / 4.4;
+      aspect-ratio: 4 / 4.2;
       box-shadow: var(--shadow-lg);
       position: relative;
     }
@@ -525,16 +525,36 @@
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 26px 22px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 12px;
       transition: all var(--transition);
     }
     .format-card:hover {
       border-color: var(--forest);
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
+    }
+    .format-thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--light-sage);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .format-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .format-card:hover .format-thumb img { transform: scale(1.04); }
+    .format-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
     }
     .format-tag {
       display: inline-block;
@@ -986,13 +1006,94 @@
       formspreeEndpoint: ""
     };
 
+    // Verified Pexels CDN photography
+    const IMAGES = {
+      hero: "https://images.pexels.com/photos/4492112/pexels-photo-4492112.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      about: "https://images.pexels.com/photos/13779107/pexels-photo-13779107.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      capsules: "https://images.pexels.com/photos/14744699/pexels-photo-14744699.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      tablets: "https://images.pexels.com/photos/13787564/pexels-photo-13787564.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      softgels: "https://images.pexels.com/photos/16776311/pexels-photo-16776311.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      softgelsFallback: "https://images.pexels.com/photos/13534598/pexels-photo-13534598.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      powders: "https://images.pexels.com/photos/5078582/pexels-photo-5078582.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      liquids: "https://images.pexels.com/photos/40557468/pexels-photo-40557468.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      formatHdpe: "https://images.pexels.com/photos/4492112/pexels-photo-4492112.jpeg?auto=compress&cs=tinysrgb&w=900",
+      formatPet: "https://images.pexels.com/photos/35909808/pexels-photo-35909808.jpeg?auto=compress&cs=tinysrgb&w=900",
+      formatJar: "https://images.pexels.com/photos/8066772/pexels-photo-8066772.jpeg?auto=compress&cs=tinysrgb&w=900"
+    };
+
+    // Clean branded SVG fallback so an image never shows a broken icon
+    function makeFallbackDataUri(label) {
+      const safe = String(label || "Mogenix Packaging").replace(/[&<>"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EAF1E7"/>
+            <stop offset="100%" stop-color="#D7E5D1"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#bg)"/>
+        <circle cx="650" cy="110" r="140" fill="#9AB987" fill-opacity="0.22"/>
+        <circle cx="150" cy="490" r="120" fill="#174537" fill-opacity="0.08"/>
+        <g transform="translate(320, 175)">
+          <rect x="35" y="0" width="90" height="28" rx="8" fill="#174537"/>
+          <rect x="15" y="28" width="130" height="175" rx="22" fill="#FFFFFF" stroke="#9AB987" stroke-width="4"/>
+          <rect x="30" y="75" width="100" height="72" rx="10" fill="#EAF1E7"/>
+          <path d="M58 118V96l11 11 11-11v22" fill="none" stroke="#174537" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M74 100c1-6 7-8 11-7-1 6-4 10-10 10-1 0-1-1-1-3z" fill="#9AB987"/>
+        </g>
+        <text x="400" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#174537">${safe}</text>
+        <text x="400" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#4b5d56">MOGENIX NUTRITIONALS</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function pouchIllustrationSvg() {
+      return `
+        <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stand-up resealable supplement pouch">
+          <defs>
+            <linearGradient id="pouchBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EAF1E7"/>
+              <stop offset="100%" stop-color="#DCE8D7"/>
+            </linearGradient>
+            <linearGradient id="pouchBody" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="85%" stop-color="#F8F7F2"/>
+              <stop offset="100%" stop-color="#E8ECE6"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="250" fill="url(#pouchBg)"/>
+          <ellipse cx="200" cy="214" rx="76" ry="11" fill="#174537" fill-opacity="0.12"/>
+          <path d="M138 36 L262 36 L276 208 Q277 215 268 215 L132 215 Q123 215 124 208 Z" fill="url(#pouchBody)" stroke="#C6D6C1" stroke-width="2.5"/>
+          <line x1="139" y1="54" x2="261" y2="54" stroke="#9AB987" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M127 166 Q185 152 273 176 L276 208 Q277 215 268 215 L132 215 Q123 215 124 208 Z" fill="#174537"/>
+          <path d="M126 178 Q195 162 274 188 L275 198 Q195 174 125 190 Z" fill="#9AB987" fill-opacity="0.55"/>
+          <g transform="translate(178, 84)">
+            <path d="M4 28V6l11 11 11-11v22" fill="none" stroke="#174537" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 10c1.2-6 7.5-8.5 12-7.2-.8 6-4.5 10-10.5 10-.8 0-1.5-1.2-1.5-2.8z" fill="#9AB987"/>
+          </g>
+          <text x="200" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#174537">STAND-UP POUCH</text>
+          <text x="200" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" fill="#4b5d56">RESEALABLE BARRIER</text>
+        </svg>
+      `;
+    }
+
+    function handleImgError(img, label, backupUrl) {
+      if (backupUrl && !img.dataset.triedBackup) {
+        img.dataset.triedBackup = "1";
+        img.src = backupUrl;
+        return;
+      }
+      img.onerror = null;
+      img.src = makeFallbackDataUri(label);
+    }
+
     const CAPABILITIES = [
       {
         slug: "capsules",
         name: "Capsules",
         short: "Flexible contract packaging solutions for capsule-based natural health products, with a focus on product integrity and professional brand presentation.",
         detail: "Whether you are launching a daily wellness supplement or expanding an established botanical line, our planned capsule packaging services are designed around clean handling, accurate counts, and shelf-ready presentation.",
-        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80",
+        image: IMAGES.capsules,
         formats: ["HDPE Bottles", "PET Bottles", "Jars", "Pouches"],
         highlights: [
           "Suitable for a wide range of hard-shell capsule formulations",
@@ -1006,7 +1107,7 @@
         name: "Tablets",
         short: "Packaging solutions designed around the unique requirements of tablet-based nutraceutical products.",
         detail: "From uncoated botanical tablets to compressed multivitamins, we focus on protective container selection and careful handling to preserve tablet integrity from packaging line to customer.",
-        image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80",
+        image: IMAGES.tablets,
         formats: ["HDPE Bottles", "PET Bottles", "Jars"],
         highlights: [
           "Protective bottle and container formats to minimize breakage",
@@ -1020,7 +1121,8 @@
         name: "Softgels",
         short: "Explore planned packaging solutions for softgel-based nutraceutical products.",
         detail: "Oil-based and lipid formulations require attentive handling and appropriate container barriers. Our planned softgel packaging workflows prioritize product stability, clarity, and dependable sealing.",
-        image: "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?auto=format&fit=crop&w=900&q=80",
+        image: IMAGES.softgels,
+        backupImage: IMAGES.softgelsFallback,
         formats: ["HDPE Bottles", "PET Bottles", "Jars"],
         highlights: [
           "Careful handling tailored to moisture- and heat-sensitive softgels",
@@ -1034,7 +1136,7 @@
         name: "Powders",
         short: "Flexible packaging solutions for nutritional and supplement powders in bottles, jars and pouches.",
         detail: "From greens blends and collagen to plant proteins and electrolyte mixes, we are developing versatile powder packaging capabilities across wide-mouth jars, tubs, and resealable pouches.",
-        image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80",
+        image: IMAGES.powders,
         formats: ["Jars", "Pouches", "HDPE Bottles"],
         highlights: [
           "Wide-mouth jars, canisters, and resealable stand-up pouches",
@@ -1048,7 +1150,7 @@
         name: "Liquids & Essential Oils",
         short: "Explore planned packaging solutions for liquid supplements and essential oils, tailored to product and container requirements.",
         detail: "Tinctures, botanical extracts, liquid vitamins, and essential oils demand precision and protective glass or specialty containers. We work closely with brands to match container and closure requirements.",
-        image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=80",
+        image: IMAGES.liquids,
         formats: ["PET Bottles", "HDPE Bottles"],
         highlights: [
           "Protective amber and specialty liquid bottle formats",
@@ -1063,24 +1165,28 @@
       {
         name: "HDPE Bottles",
         tag: "Opaque & Durable",
+        image: IMAGES.formatHdpe,
         desc: "Industry-standard high-density polyethylene bottles offering strong moisture and light protection for capsules, tablets, and softgels.",
         ideal: "Capsules, Tablets, Softgels, Powders"
       },
       {
         name: "PET Bottles",
         tag: "Clear & Amber",
+        image: IMAGES.formatPet,
         desc: "Lightweight, high-clarity or UV-protective amber bottles designed for strong shelf appeal across supplements and liquid formulas.",
         ideal: "Softgels, Capsules, Liquids & Oils"
       },
       {
         name: "Jars",
         tag: "Wide-Mouth",
+        image: IMAGES.formatJar,
         desc: "Wide-mouth jars and canisters engineered for easy scooping, clean labeling, and premium countertop presentation.",
         ideal: "Powders, Capsules, Softgels"
       },
       {
         name: "Pouches",
         tag: "Stand-Up & Resealable",
+        svg: pouchIllustrationSvg(),
         desc: "Flexible stand-up pouches with high-barrier films—ideal for e-commerce shipping efficiency, refill formats, and powder blends.",
         ideal: "Powders, Capsules"
       }
@@ -1140,6 +1246,11 @@
       document.getElementById("site-header").classList.toggle("scrolled", window.scrollY > 12);
     });
 
+    function renderFormatThumb(f) {
+      if (f.svg) return `<div class="format-thumb">${f.svg}</div>`;
+      return `<div class="format-thumb"><img src="${f.image}" alt="${f.name} packaging format" loading="lazy" onerror="handleImgError(this, '${f.name}')" /></div>`;
+    }
+
     function renderHome() {
       return `
         <section class="hero">
@@ -1161,7 +1272,7 @@
 
             <div class="hero-visual">
               <div class="hero-photo-frame">
-                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=85" alt="Unbranded nutraceutical supplement bottles and natural botanical accents in warm studio lighting" />
+                <img src="${IMAGES.hero}" alt="Unbranded white nutraceutical supplement bottle on warm neutral surface" onerror="handleImgError(this, 'Contract Packaging')" />
               </div>
               <div class="hero-floating-card">
                 <strong>Built for Natural Health Brands</strong>
@@ -1203,7 +1314,7 @@
         <section class="section bg-white">
           <div class="container split">
             <div class="photo-card">
-              <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=960&q=85" alt="Clean nutraceutical packaging containers and natural wellness formulation components" />
+              <img src="${IMAGES.about}" alt="White nutraceutical supplement bottle with capsules on neutral backdrop" onerror="handleImgError(this, 'About Mogenix')" />
             </div>
             <div>
               <span class="eyebrow">About Us</span>
@@ -1237,7 +1348,7 @@
               ${CAPABILITIES.map(c => `
                 <a href="#/capabilities/${c.slug}" class="cap-card">
                   <div class="cap-thumb">
-                    <img src="${c.image}" alt="${c.name} contract packaging" loading="lazy" />
+                    <img src="${c.image}" alt="${c.name} contract packaging" loading="lazy" onerror="handleImgError(this, '${c.name}', '${c.backupImage || ''}')" />
                   </div>
                   <div class="cap-body">
                     <h3>${c.name}</h3>
@@ -1303,10 +1414,13 @@
             <div class="formats-grid">
               ${FORMATS.map(f => `
                 <div class="format-card">
-                  <span class="format-tag">${f.tag}</span>
-                  <h3>${f.name}</h3>
-                  <p style="font-size:0.9rem; color:var(--muted); flex:1;">${f.desc}</p>
-                  <button class="cap-link" style="padding:0;" onclick="goToQuote('', '${f.name}')">Quote This Format &rarr;</button>
+                  ${renderFormatThumb(f)}
+                  <div class="format-body">
+                    <span class="format-tag">${f.tag}</span>
+                    <h3>${f.name}</h3>
+                    <p style="font-size:0.9rem; color:var(--muted); flex:1;">${f.desc}</p>
+                    <button class="cap-link" style="padding:0;" onclick="goToQuote('', '${f.name}')">Quote This Format &rarr;</button>
+                  </div>
                 </div>
               `).join("")}
             </div>
@@ -1358,7 +1472,7 @@
               <a href="#/contact" class="btn btn-primary">Connect With Us &rarr;</a>
             </div>
             <div class="photo-card">
-              <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=960&q=85" alt="Nutraceutical bottles and natural botanical packaging reference" />
+              <img src="${IMAGES.about}" alt="Nutraceutical supplement bottle and capsules" onerror="handleImgError(this, 'About Mogenix')" />
             </div>
           </div>
         </section>
@@ -1366,7 +1480,7 @@
         <section class="section bg-sage-soft">
           <div class="container split">
             <div class="photo-card">
-              <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=960&q=85" alt="Close-up of nutraceutical capsules representing packaging quality and precision" />
+              <img src="${IMAGES.capsules}" alt="Close-up of nutraceutical capsules representing packaging quality and precision" onerror="handleImgError(this, 'Quality Focus')" />
             </div>
             <div>
               <span class="eyebrow">Our Commitment to Quality</span>
@@ -1406,7 +1520,7 @@
               ${CAPABILITIES.map(c => `
                 <div class="cap-card">
                   <a href="#/capabilities/${c.slug}" class="cap-thumb">
-                    <img src="${c.image}" alt="${c.name} packaging" loading="lazy" />
+                    <img src="${c.image}" alt="${c.name} packaging" loading="lazy" onerror="handleImgError(this, '${c.name}', '${c.backupImage || ''}')" />
                   </a>
                   <div class="cap-body">
                     <h3>${c.name}</h3>
@@ -1443,7 +1557,7 @@
         <section class="section bg-white">
           <div class="container split">
             <div class="photo-card">
-              <img src="${cap.image}" alt="${cap.name} nutraceutical contract packaging" />
+              <img src="${cap.image}" alt="${cap.name} nutraceutical contract packaging" onerror="handleImgError(this, '${cap.name}', '${cap.backupImage || ''}')" />
             </div>
             <div>
               <h2 style="margin-bottom:14px;">Tailored to Your Brand Requirements</h2>
@@ -1471,9 +1585,14 @@
             <div class="formats-grid">
               ${others.map(o => `
                 <a href="#/capabilities/${o.slug}" class="format-card">
-                  <h3>${o.name}</h3>
-                  <p style="font-size:0.88rem; color:var(--muted); flex:1;">${o.short}</p>
-                  <span class="cap-link">View Details &rarr;</span>
+                  <div class="format-thumb">
+                    <img src="${o.image}" alt="${o.name} packaging" loading="lazy" onerror="handleImgError(this, '${o.name}', '${o.backupImage || ''}')" />
+                  </div>
+                  <div class="format-body">
+                    <h3>${o.name}</h3>
+                    <p style="font-size:0.88rem; color:var(--muted); flex:1;">${o.short}</p>
+                    <span class="cap-link">View Details &rarr;</span>
+                  </div>
                 </a>
               `).join("")}
             </div>
@@ -1498,11 +1617,14 @@
             <div class="formats-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
               ${FORMATS.map(f => `
                 <div class="format-card">
-                  <span class="format-tag">${f.tag}</span>
-                  <h3>${f.name}</h3>
-                  <p style="font-size:0.92rem; color:var(--muted); flex:1;">${f.desc}</p>
-                  <p style="font-size:0.84rem; color:var(--forest); font-weight:600;">Typical fit: ${f.ideal}</p>
-                  <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="goToQuote('', '${f.name}')">Quote This Format &rarr;</button>
+                  ${renderFormatThumb(f)}
+                  <div class="format-body">
+                    <span class="format-tag">${f.tag}</span>
+                    <h3>${f.name}</h3>
+                    <p style="font-size:0.92rem; color:var(--muted); flex:1;">${f.desc}</p>
+                    <p style="font-size:0.84rem; color:var(--forest); font-weight:600;">Typical fit: ${f.ideal}</p>
+                    <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="goToQuote('', '${f.name}')">Quote This Format &rarr;</button>
+                  </div>
                 </div>
               `).join("")}
             </div>
@@ -1666,7 +1788,6 @@
         return;
       }
 
-      // Preview mode when no key/endpoint is configured yet
       console.info("[Mogenix Quote Form — Preview Mode] Configure FORM_CONFIG in index.html to enable live email delivery.", payload);
     }
 
@@ -1868,11 +1989,13 @@
 
     function router() {
       closeMobileMenu();
-      const hash = window.location.hash.replace(/^#/, "") || "/";
+      const raw = window.location.hash.replace(/^#/, "") || "/";
+      const hash = raw.length > 1 ? raw.replace(/\/+$/, "") : "/";
       const app = document.getElementById("app");
 
       let html = "";
       let activeNav = "/";
+      let pageTitle = "Mogenix Nutritionals | Contract Packaging in Ottawa, Canada";
 
       if (hash === "/" || hash === "") {
         html = renderHome();
@@ -1880,33 +2003,43 @@
       } else if (hash === "/about") {
         html = renderAbout();
         activeNav = "/about";
+        pageTitle = "About Us | Mogenix Nutritionals";
       } else if (hash === "/capabilities") {
         html = renderCapabilitiesHub();
         activeNav = "/capabilities";
+        pageTitle = "Packaging Capabilities | Mogenix Nutritionals";
       } else if (hash.startsWith("/capabilities/")) {
         const slug = hash.replace("/capabilities/", "");
+        const cap = CAPABILITIES.find(c => c.slug === slug);
         html = renderCapabilityDetail(slug);
         activeNav = "/capabilities";
+        pageTitle = cap ? `${cap.name} Contract Packaging | Mogenix Nutritionals` : "Packaging Capabilities | Mogenix Nutritionals";
       } else if (hash === "/formats") {
         html = renderFormats();
         activeNav = "/formats";
+        pageTitle = "Packaging Formats | Mogenix Nutritionals";
       } else if (hash === "/quote") {
         html = renderQuote();
         activeNav = "/quote";
+        pageTitle = "Request a Quote | Mogenix Nutritionals";
       } else if (hash === "/contact") {
         html = renderContact();
         activeNav = "/contact";
+        pageTitle = "Contact Us | Mogenix Nutritionals";
       } else if (hash === "/privacy") {
         html = renderPrivacy();
         activeNav = "";
+        pageTitle = "Privacy Policy | Mogenix Nutritionals";
       } else if (hash === "/terms") {
         html = renderTerms();
         activeNav = "";
+        pageTitle = "Terms of Use | Mogenix Nutritionals";
       } else {
         html = renderHome();
         activeNav = "/";
       }
 
+      document.title = pageTitle;
       app.innerHTML = html;
 
       document.querySelectorAll("[data-nav]").forEach(link => {
