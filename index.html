@@ -95,11 +95,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
       list-style: none;
     }
     .nav-links a {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--muted);
       position: relative;
@@ -124,19 +124,6 @@
       align-items: center;
       gap: 10px;
     }
-    .phone-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--light-sage);
-      color: var(--forest);
-      font-size: 0.87rem;
-      font-weight: 600;
-      transition: background var(--transition);
-    }
-    .phone-pill:hover { background: #dce8d7; }
 
     /* Buttons */
     .btn {
@@ -528,13 +515,13 @@
     .pillar-card h3 { font-size: 1.06rem; margin-bottom: 8px; }
     .pillar-card p { font-size: 0.9rem; color: var(--muted); }
 
-    /* Formats */
-    .formats-grid {
+    /* Container / Packaging Options */
+    .options-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
-    .format-card {
+    .option-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -543,12 +530,12 @@
       flex-direction: column;
       transition: all var(--transition);
     }
-    .format-card:hover {
+    .option-card:hover {
       border-color: var(--forest);
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
     }
-    .format-thumb {
+    .option-thumb {
       aspect-ratio: 16 / 10;
       background: var(--light-sage);
       overflow: hidden;
@@ -556,20 +543,20 @@
       align-items: center;
       justify-content: center;
     }
-    .format-thumb img {
+    .option-thumb img {
       width: 100%; height: 100%;
       object-fit: cover;
       transition: transform 0.5s ease;
     }
-    .format-card:hover .format-thumb img { transform: scale(1.04); }
-    .format-body {
+    .option-card:hover .option-thumb img { transform: scale(1.04); }
+    .option-body {
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
     }
-    .format-tag {
+    .option-tag {
       display: inline-block;
       align-self: flex-start;
       font-size: 0.75rem;
@@ -650,7 +637,6 @@
       color: var(--forest);
     }
     .req { color: #b42318; }
-    /* 16px prevents automatic zoom on iOS Safari */
     .field input,
     .field select,
     .field textarea {
@@ -772,17 +758,17 @@
     }
     .success-box h3 { margin-bottom: 10px; }
 
-    /* Contact cards */
+    /* Contact cards (2-column email-only layout) */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
     .contact-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 26px;
+      padding: 30px;
     }
 
     /* Legal prose */
@@ -889,13 +875,13 @@
     /* Tablet & Mobile Responsive */
     @media (max-width: 1080px) {
       .cap-grid { grid-template-columns: repeat(3, 1fr); }
-      .pillars-grid, .formats-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars-grid, .options-grid { grid-template-columns: repeat(2, 1fr); }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 900px) {
       :root { --header-h: 70px; }
-      .nav-links, .header-actions .phone-pill { display: none; }
+      .nav-links { display: none; }
       .menu-toggle { display: inline-flex; }
       .hero { padding: 36px 0 56px; }
       .hero-grid, .split, .quote-layout, .contact-grid {
@@ -918,7 +904,7 @@
       .section-sm { padding: 36px 0; }
       .page-hero { padding: 34px 0 30px; }
       .section-header { margin-bottom: 28px; }
-      .cap-grid, .cap-grid-3, .pillars-grid, .formats-grid, .form-grid, .footer-grid {
+      .cap-grid, .cap-grid-3, .pillars-grid, .options-grid, .form-grid, .footer-grid {
         grid-template-columns: 1fr;
       }
       .trust-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -952,16 +938,11 @@
           <li><a href="#/" data-nav="/">Home</a></li>
           <li><a href="#/about" data-nav="/about">About Us</a></li>
           <li><a href="#/capabilities" data-nav="/capabilities">Capabilities</a></li>
-          <li><a href="#/formats" data-nav="/formats">Formats</a></li>
           <li><a href="#/contact" data-nav="/contact">Contact Us</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a href="tel:+15199929798" class="phone-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>519-992-9798</span>
-        </a>
         <a href="#/quote" class="btn btn-primary btn-sm header-quote-btn">Request a Quote</a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -976,12 +957,12 @@
       <a href="#/" data-nav="/">Home</a>
       <a href="#/about" data-nav="/about">About Us</a>
       <a href="#/capabilities" data-nav="/capabilities">Capabilities</a>
-      <a href="#/formats" data-nav="/formats">Packaging Formats</a>
+      <a href="#/packaging-options" data-nav="/packaging-options">Packaging Options</a>
       <a href="#/contact" data-nav="/contact">Contact Us</a>
     </nav>
     <div style="display:flex; flex-direction:column; gap:12px;">
       <a href="#/quote" class="btn btn-primary" onclick="closeMobileMenu()">Request a Quote</a>
-      <a href="tel:+15199929798" class="btn btn-outline">Call +1 (519) 992-9798</a>
+      <a href="mailto:info@mogenixnutritional.ca" class="btn btn-outline">Email Our Team</a>
     </div>
   </div>
 
@@ -1003,7 +984,7 @@
             <li><a href="#/">Home</a></li>
             <li><a href="#/about">About Us</a></li>
             <li><a href="#/capabilities">Capabilities</a></li>
-            <li><a href="#/formats">Packaging Formats</a></li>
+            <li><a href="#/packaging-options">Packaging Options</a></li>
             <li><a href="#/quote">Request a Quote</a></li>
             <li><a href="#/contact">Contact Us</a></li>
           </ul>
@@ -1024,7 +1005,6 @@
           <h4>Contact Us</h4>
           <ul>
             <li>Ottawa, Ontario, Canada</li>
-            <li><a href="tel:+15199929798">+1 (519) 992-9798</a></li>
             <li><a href="mailto:info@mogenixnutritional.ca">info@mogenixnutritional.ca</a></li>
           </ul>
         </div>
@@ -1053,7 +1033,6 @@
     };
 
     // 100% nutraceutical-only, blank / label-free supplement containers & loose formulations
-    // Zero cosmetic tubes, creams, or skincare jars
     const IMAGES = {
       hero: "https://images.pexels.com/photos/13779107/pexels-photo-13779107.jpeg?auto=compress&cs=tinysrgb&w=1200",
       about: "https://images.pexels.com/photos/13779106/pexels-photo-13779106.jpeg?auto=compress&cs=tinysrgb&w=1000",
@@ -1063,12 +1042,11 @@
       softgelsFallback: "https://images.pexels.com/photos/13534601/pexels-photo-13534601.jpeg?auto=compress&cs=tinysrgb&w=1000",
       powders: "https://images.pexels.com/photos/13779103/pexels-photo-13779103.jpeg?auto=compress&cs=tinysrgb&w=1000",
       liquids: "https://images.pexels.com/photos/5682715/pexels-photo-5682715.jpeg?auto=compress&cs=tinysrgb&w=1000",
-      formatHdpe: "https://images.pexels.com/photos/14744699/pexels-photo-14744699.jpeg?auto=compress&cs=tinysrgb&w=900",
-      formatPet: "https://images.pexels.com/photos/14631439/pexels-photo-14631439.jpeg?auto=compress&cs=tinysrgb&w=900",
-      formatJar: "https://images.pexels.com/photos/13779103/pexels-photo-13779103.jpeg?auto=compress&cs=tinysrgb&w=900"
+      optionHdpe: "https://images.pexels.com/photos/14744699/pexels-photo-14744699.jpeg?auto=compress&cs=tinysrgb&w=900",
+      optionPet: "https://images.pexels.com/photos/14631439/pexels-photo-14631439.jpeg?auto=compress&cs=tinysrgb&w=900",
+      optionJar: "https://images.pexels.com/photos/13779103/pexels-photo-13779103.jpeg?auto=compress&cs=tinysrgb&w=900"
     };
 
-    // Blank supplement bottle SVG fallback (zero labels or text)
     function makeFallbackDataUri() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
         <defs>
@@ -1092,7 +1070,6 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Blank matte stand-up supplement pouch illustration (zero labels or text)
     function pouchIllustrationSvg() {
       return `
         <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blank unbranded stand-up resealable supplement pouch">
@@ -1134,7 +1111,7 @@
         short: "Flexible contract packaging solutions for capsule-based natural health products, with a focus on product integrity and professional brand presentation.",
         detail: "Whether you are launching a daily wellness supplement or expanding an established botanical line, our planned capsule packaging services are designed around clean handling, accurate counts, and shelf-ready presentation.",
         image: IMAGES.capsules,
-        formats: ["HDPE Bottles", "PET Bottles", "Jars", "Pouches"],
+        containers: ["HDPE Bottles", "PET Bottles", "Jars", "Pouches"],
         highlights: [
           "Suitable for a wide range of hard-shell capsule formulations",
           "Flexible bottle, jar, and stand-up pouch options",
@@ -1148,9 +1125,9 @@
         short: "Packaging solutions designed around the unique requirements of tablet-based nutraceutical products.",
         detail: "From uncoated botanical tablets to compressed multivitamins, we focus on protective container selection and careful handling to preserve tablet integrity from packaging line to customer.",
         image: IMAGES.tablets,
-        formats: ["HDPE Bottles", "PET Bottles", "Jars"],
+        containers: ["HDPE Bottles", "PET Bottles", "Jars"],
         highlights: [
-          "Protective bottle and container formats to minimize breakage",
+          "Protective bottle and container options to minimize breakage",
           "Consistent count accuracy and clean closure handling",
           "Adaptable to varying tablet sizes and brand specifications",
           "Quality-focused workflows aligned with Canadian GMP principles"
@@ -1163,7 +1140,7 @@
         detail: "Oil-based and lipid formulations require attentive handling and appropriate container barriers. Our planned softgel packaging workflows prioritize product stability, clarity, and dependable sealing.",
         image: IMAGES.softgels,
         backupImage: IMAGES.softgelsFallback,
-        formats: ["HDPE Bottles", "PET Bottles", "Jars"],
+        containers: ["HDPE Bottles", "PET Bottles", "Jars"],
         highlights: [
           "Careful handling tailored to moisture- and heat-sensitive softgels",
           "Amber, clear, and opaque bottle options for light protection",
@@ -1177,7 +1154,7 @@
         short: "Flexible packaging solutions for nutritional and supplement powders in bottles, jars and pouches.",
         detail: "From greens blends and collagen to plant proteins and electrolyte mixes, we are developing versatile powder packaging capabilities across wide-mouth supplement tubs, jars, and resealable pouches.",
         image: IMAGES.powders,
-        formats: ["Jars", "Pouches", "HDPE Bottles"],
+        containers: ["Jars", "Pouches", "HDPE Bottles"],
         highlights: [
           "Wide-mouth supplement jars, tubs, and resealable stand-up pouches",
           "Attention to clean sealing and moisture barrier integrity",
@@ -1191,9 +1168,9 @@
         short: "Explore planned packaging solutions for liquid supplements and essential oils, tailored to product and container requirements.",
         detail: "Tinctures, botanical extracts, liquid vitamins, and essential oils demand precision and protective glass or specialty containers. We work closely with brands to match container and closure requirements.",
         image: IMAGES.liquids,
-        formats: ["PET Bottles", "HDPE Bottles"],
+        containers: ["PET Bottles", "HDPE Bottles"],
         highlights: [
-          "Protective amber and specialty liquid bottle formats",
+          "Protective amber and specialty liquid bottle options",
           "Dropper, cap, and closure options matched to viscosity",
           "Careful filling focus for clean, leak-resistant presentation",
           "Tailored planning for botanical extracts and wellness liquids"
@@ -1201,25 +1178,25 @@
       }
     ];
 
-    const FORMATS = [
+    const PACKAGING_OPTIONS = [
       {
         name: "HDPE Bottles",
         tag: "Opaque & Durable",
-        image: IMAGES.formatHdpe,
+        image: IMAGES.optionHdpe,
         desc: "Industry-standard high-density polyethylene supplement bottles offering strong moisture and light protection for capsules, tablets, and softgels.",
         ideal: "Capsules, Tablets, Softgels, Powders"
       },
       {
         name: "PET Bottles",
         tag: "Clear & Amber",
-        image: IMAGES.formatPet,
+        image: IMAGES.optionPet,
         desc: "Lightweight, high-clarity or UV-protective amber bottles designed for strong shelf appeal across supplements and liquid formulas.",
         ideal: "Softgels, Capsules, Liquids & Oils"
       },
       {
         name: "Jars",
         tag: "Wide-Mouth Supplement",
-        image: IMAGES.formatJar,
+        image: IMAGES.optionJar,
         desc: "Wide-mouth nutritional jars and tubs engineered for easy scooping, clean labeling, and durable supplement storage.",
         ideal: "Powders, Capsules, Softgels"
       },
@@ -1227,14 +1204,14 @@
         name: "Pouches",
         tag: "Stand-Up & Resealable",
         svg: pouchIllustrationSvg(),
-        desc: "Flexible stand-up pouches with high-barrier films—ideal for e-commerce shipping efficiency, refill formats, and powder blends.",
+        desc: "Flexible stand-up pouches with high-barrier films—ideal for e-commerce shipping efficiency, refill packs, and powder blends.",
         ideal: "Powders, Capsules"
       }
     ];
 
     const quoteDraft = {
       productType: "",
-      packagingFormat: ""
+      packagingOption: ""
     };
 
     function escapeHtml(str) {
@@ -1263,9 +1240,9 @@
     document.getElementById("footer-logo").innerHTML = renderLogoSVG("dark");
     document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
-    function goToQuote(productType = "", packagingFormat = "") {
+    function goToQuote(productType = "", packagingOption = "") {
       if (productType) quoteDraft.productType = productType;
-      if (packagingFormat) quoteDraft.packagingFormat = packagingFormat;
+      if (packagingOption) quoteDraft.packagingOption = packagingOption;
       window.location.hash = "#/quote";
     }
 
@@ -1291,9 +1268,9 @@
       document.getElementById("site-header").classList.toggle("scrolled", window.scrollY > 12);
     });
 
-    function renderFormatThumb(f) {
-      if (f.svg) return `<div class="format-thumb">${f.svg}</div>`;
-      return `<div class="format-thumb"><img src="${f.image}" alt="Blank unbranded ${f.name}" loading="lazy" onerror="handleImgError(this)" /></div>`;
+    function renderOptionThumb(o) {
+      if (o.svg) return `<div class="option-thumb">${o.svg}</div>`;
+      return `<div class="option-thumb"><img src="${o.image}" alt="Blank unbranded ${o.name}" loading="lazy" onerror="handleImgError(this)" /></div>`;
     }
 
     function renderHome() {
@@ -1451,20 +1428,21 @@
           <div class="container">
             <div class="section-header">
               <div>
-                <span class="eyebrow">Packaging Formats</span>
-                <h2>Versatile Containers for <span class="serif-accent">Retail &amp; E-Commerce</span></h2>
+                <span class="eyebrow">Packaging Options</span>
+                <h2>Bottles, Jars &amp; <span class="serif-accent">Stand-Up Pouches</span></h2>
+                <p class="lead" style="margin-top:10px;">Primary packaging options tailored to your product stability, retail presentation, and e-commerce shipping goals.</p>
               </div>
-              <a href="#/formats" class="btn btn-outline btn-sm">Compare All Formats &rarr;</a>
+              <a href="#/packaging-options" class="btn btn-outline btn-sm">Compare All Options &rarr;</a>
             </div>
-            <div class="formats-grid">
-              ${FORMATS.map(f => `
-                <div class="format-card">
-                  ${renderFormatThumb(f)}
-                  <div class="format-body">
-                    <span class="format-tag">${f.tag}</span>
-                    <h3>${f.name}</h3>
-                    <p style="font-size:0.9rem; color:var(--muted); flex:1;">${f.desc}</p>
-                    <button class="cap-link" style="padding:0;" onclick="goToQuote('', '${f.name}')">Quote This Format &rarr;</button>
+            <div class="options-grid">
+              ${PACKAGING_OPTIONS.map(o => `
+                <div class="option-card">
+                  ${renderOptionThumb(o)}
+                  <div class="option-body">
+                    <span class="option-tag">${o.tag}</span>
+                    <h3>${o.name}</h3>
+                    <p style="font-size:0.9rem; color:var(--muted); flex:1;">${o.desc}</p>
+                    <button class="cap-link" style="padding:0;" onclick="goToQuote('', '${o.name}')">Quote This Option &rarr;</button>
                   </div>
                 </div>
               `).join("")}
@@ -1580,6 +1558,31 @@
             </div>
           </div>
         </section>
+
+        <section class="section bg-white">
+          <div class="container">
+            <div class="section-header">
+              <div>
+                <span class="eyebrow">Primary Packaging Options</span>
+                <h2>Bottles, Jars &amp; <span class="serif-accent">Stand-Up Pouches</span></h2>
+              </div>
+              <a href="#/packaging-options" class="btn btn-outline btn-sm">Compare All Options &rarr;</a>
+            </div>
+            <div class="options-grid">
+              ${PACKAGING_OPTIONS.map(o => `
+                <div class="option-card">
+                  ${renderOptionThumb(o)}
+                  <div class="option-body">
+                    <span class="option-tag">${o.tag}</span>
+                    <h3>${o.name}</h3>
+                    <p style="font-size:0.88rem; color:var(--muted); flex:1;">${o.desc}</p>
+                    <button class="cap-link" style="padding:0;" onclick="goToQuote('', '${o.name}')">Quote This Option &rarr;</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </section>
       `;
     }
 
@@ -1611,9 +1614,9 @@
                 ${cap.highlights.map(h => `<li><span class="check-badge">&#10003;</span><span>${h}</span></li>`).join("")}
               </ul>
               <div style="margin-bottom:26px;">
-                <span style="display:block; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:10px;">Common Packaging Formats</span>
+                <span style="display:block; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:10px;">Common Packaging Options</span>
                 <div class="pill-selector">
-                  ${cap.formats.map(f => `<button class="pill-option" onclick="goToQuote('${cap.name}', '${f}')">${f} &rarr;</button>`).join("")}
+                  ${cap.containers.map(f => `<button class="pill-option" onclick="goToQuote('${cap.name}', '${f}')">${f} &rarr;</button>`).join("")}
                 </div>
               </div>
               <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -1627,13 +1630,13 @@
         <section class="section-sm bg-sage-soft">
           <div class="container">
             <h3 style="margin-bottom:20px;">Explore Other Capabilities</h3>
-            <div class="formats-grid">
+            <div class="options-grid">
               ${others.map(o => `
-                <a href="#/capabilities/${o.slug}" class="format-card">
-                  <div class="format-thumb">
+                <a href="#/capabilities/${o.slug}" class="option-card">
+                  <div class="option-thumb">
                     <img src="${o.image}" alt="Unbranded ${o.name} packaging" loading="lazy" onerror="handleImgError(this, '${o.backupImage || ''}')" />
                   </div>
-                  <div class="format-body">
+                  <div class="option-body">
                     <h3>${o.name}</h3>
                     <p style="font-size:0.88rem; color:var(--muted); flex:1;">${o.short}</p>
                     <span class="cap-link">View Details &rarr;</span>
@@ -1646,29 +1649,29 @@
       `;
     }
 
-    function renderFormats() {
+    function renderPackagingOptions() {
       return `
         <section class="page-hero">
           <div class="container">
-            <div class="breadcrumbs"><a href="#/">Home</a> / <span>Packaging Formats</span></div>
-            <span class="eyebrow">Versatile Packaging Options</span>
-            <h1>Container Formats Built for <span class="serif-accent">Product Integrity.</span></h1>
-            <p class="lead" style="margin-top:14px;">Select a format below to pre-fill your project quote enquiry.</p>
+            <div class="breadcrumbs"><a href="#/">Home</a> / <a href="#/capabilities">Capabilities</a> / <span>Packaging Options</span></div>
+            <span class="eyebrow">Primary Packaging Options</span>
+            <h1>Bottles, Jars &amp; Pouches Built for <span class="serif-accent">Product Integrity.</span></h1>
+            <p class="lead" style="margin-top:14px;">Select a container option below to pre-fill your project quote enquiry.</p>
           </div>
         </section>
 
         <section class="section">
           <div class="container">
-            <div class="formats-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-              ${FORMATS.map(f => `
-                <div class="format-card">
-                  ${renderFormatThumb(f)}
-                  <div class="format-body">
-                    <span class="format-tag">${f.tag}</span>
-                    <h3>${f.name}</h3>
-                    <p style="font-size:0.92rem; color:var(--muted); flex:1;">${f.desc}</p>
-                    <p style="font-size:0.84rem; color:var(--forest); font-weight:600;">Typical fit: ${f.ideal}</p>
-                    <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="goToQuote('', '${f.name}')">Quote This Format &rarr;</button>
+            <div class="options-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+              ${PACKAGING_OPTIONS.map(o => `
+                <div class="option-card">
+                  ${renderOptionThumb(o)}
+                  <div class="option-body">
+                    <span class="option-tag">${o.tag}</span>
+                    <h3>${o.name}</h3>
+                    <p style="font-size:0.92rem; color:var(--muted); flex:1;">${o.desc}</p>
+                    <p style="font-size:0.84rem; color:var(--forest); font-weight:600;">Typical fit: ${o.ideal}</p>
+                    <button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="goToQuote('', '${o.name}')">Quote This Option &rarr;</button>
                   </div>
                 </div>
               `).join("")}
@@ -1680,7 +1683,7 @@
 
     function renderQuote() {
       const productOptions = ["Capsules", "Tablets", "Softgels", "Powders", "Liquids & Essential Oils"];
-      const formatOptions = ["HDPE Bottles", "PET Bottles", "Jars", "Pouches"];
+      const containerOptions = ["HDPE Bottles", "PET Bottles", "Jars", "Pouches"];
 
       return `
         <section class="page-hero">
@@ -1713,13 +1716,13 @@
                   </div>
 
                   <div class="field full">
-                    <label>Packaging Format <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
-                    <div class="pill-selector" id="format-pills">
-                      ${formatOptions.map(f => `
-                        <button type="button" class="pill-option ${quoteDraft.packagingFormat === f ? 'selected' : ''}" data-format="${f}">${f}</button>
+                    <label>Packaging Option <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
+                    <div class="pill-selector" id="option-pills">
+                      ${containerOptions.map(f => `
+                        <button type="button" class="pill-option ${quoteDraft.packagingOption === f ? 'selected' : ''}" data-option="${f}">${f}</button>
                       `).join("")}
                     </div>
-                    <input type="hidden" name="packagingFormat" id="input-packagingFormat" value="${quoteDraft.packagingFormat}" />
+                    <input type="hidden" name="packagingOption" id="input-packagingOption" value="${quoteDraft.packagingOption}" />
                   </div>
 
                   <div class="field" id="field-fullName">
@@ -1741,12 +1744,7 @@
                   </div>
 
                   <div class="field">
-                    <label for="input-phone">Phone Number <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
-                    <input type="tel" id="input-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
-                  </div>
-
-                  <div class="field full">
-                    <label for="input-quantity">Estimated Order Quantity <span style="font-weight:400; color:var(--muted);">(Optional — finished units)</span></label>
+                    <label for="input-quantity">Estimated Order Quantity <span style="font-weight:400; color:var(--muted);">(Optional)</span></label>
                     <input type="text" id="input-quantity" name="quantity" placeholder="e.g., 5,000 finished bottles" />
                   </div>
 
@@ -1768,7 +1766,7 @@
             <aside class="summary-card">
               <h3>Live Project Summary</h3>
               <div class="summary-row"><span>Product Type</span><strong id="sum-product">${quoteDraft.productType || "Not selected yet"}</strong></div>
-              <div class="summary-row"><span>Packaging Format</span><strong id="sum-format">${quoteDraft.packagingFormat || "Flexible / TBD"}</strong></div>
+              <div class="summary-row"><span>Packaging Option</span><strong id="sum-option">${quoteDraft.packagingOption || "Flexible / TBD"}</strong></div>
               <div class="summary-row"><span>Est. Quantity</span><strong id="sum-qty">—</strong></div>
               <div class="summary-row"><span>Location</span><strong>Ottawa, ON, Canada</strong></div>
 
@@ -1780,7 +1778,7 @@
                 </div>
                 <div class="timeline-step">
                   <span class="step-num">2</span>
-                  <span>We follow up directly to clarify specifications and timelines.</span>
+                  <span>We follow up by email to clarify specifications and timelines.</span>
                 </div>
                 <div class="timeline-step">
                   <span class="step-num">3</span>
@@ -1807,9 +1805,8 @@
             "Full Name": payload.fullName,
             "Company Name": payload.companyName,
             "Business Email": payload.email,
-            "Phone Number": payload.phone || "Not provided",
             "Product Type": payload.productType,
-            "Packaging Format": payload.packagingFormat,
+            "Packaging Option": payload.packagingOption,
             "Estimated Order Quantity": payload.quantity,
             "Project Description": payload.description || "None provided"
           })
@@ -1841,7 +1838,7 @@
       if (!form) return;
 
       const productInput = document.getElementById("input-productType");
-      const formatInput = document.getElementById("input-packagingFormat");
+      const optionInput = document.getElementById("input-packagingOption");
       const qtyInput = document.getElementById("input-quantity");
       const errorBanner = document.getElementById("form-error-banner");
 
@@ -1857,15 +1854,15 @@
         });
       });
 
-      document.querySelectorAll("#format-pills .pill-option").forEach(btn => {
+      document.querySelectorAll("#option-pills .pill-option").forEach(btn => {
         btn.addEventListener("click", () => {
           const already = btn.classList.contains("selected");
-          document.querySelectorAll("#format-pills .pill-option").forEach(b => b.classList.remove("selected"));
-          const val = already ? "" : btn.dataset.format;
+          document.querySelectorAll("#option-pills .pill-option").forEach(b => b.classList.remove("selected"));
+          const val = already ? "" : btn.dataset.option;
           if (!already) btn.classList.add("selected");
-          formatInput.value = val;
-          quoteDraft.packagingFormat = val;
-          document.getElementById("sum-format").textContent = val || "Flexible / TBD";
+          optionInput.value = val;
+          quoteDraft.packagingOption = val;
+          document.getElementById("sum-option").textContent = val || "Flexible / TBD";
         });
       });
 
@@ -1906,9 +1903,8 @@
           fullName,
           companyName,
           email,
-          phone: document.getElementById("input-phone").value.trim(),
           productType,
-          packagingFormat: formatInput.value.trim() || "Not specified",
+          packagingOption: optionInput.value.trim() || "Not specified",
           quantity: qtyInput.value.trim() || "Not specified",
           description: document.getElementById("input-description").value.trim()
         };
@@ -1920,12 +1916,12 @@
               <span class="eyebrow">Enquiry Received</span>
               <h3>Thank You, ${escapeHtml(fullName)}</h3>
               <p style="color:var(--ink); margin-bottom:20px;">
-                Thank you for contacting Mogenix Nutritionals. We have received your packaging enquiry and look forward to discussing your project. A member of our team will contact you.
+                Thank you for contacting Mogenix Nutritionals. We have received your packaging enquiry and look forward to discussing your project. A member of our team will contact you by email.
               </p>
               <div style="background:var(--white); border-radius:12px; padding:18px; border:1px solid var(--border); font-size:0.9rem; margin-bottom:22px;">
                 <div><strong>Company:</strong> ${escapeHtml(companyName)}</div>
                 <div><strong>Product Type:</strong> ${escapeHtml(payload.productType)}</div>
-                <div><strong>Packaging Format:</strong> ${escapeHtml(payload.packagingFormat)}</div>
+                <div><strong>Packaging Option:</strong> ${escapeHtml(payload.packagingOption)}</div>
                 <div><strong>Estimated Quantity:</strong> ${escapeHtml(payload.quantity)}</div>
               </div>
               <a href="#/" class="btn btn-primary btn-sm">Return to Homepage</a>
@@ -1934,7 +1930,7 @@
         } catch (err) {
           submitBtn.disabled = false;
           submitBtn.textContent = "Submit Enquiry →";
-          errorBanner.innerHTML = `We couldn't deliver your enquiry right now. Please try again or call us directly at <a href="tel:+15199929798" style="text-decoration:underline; font-weight:700;">+1 (519) 992-9798</a>.`;
+          errorBanner.innerHTML = `We couldn't deliver your enquiry right now. Please try again or email us directly at <a href="mailto:info@mogenixnutritional.ca" style="text-decoration:underline; font-weight:700;">info@mogenixnutritional.ca</a>.`;
           errorBanner.classList.add("visible");
         }
       });
@@ -1947,7 +1943,7 @@
             <div class="breadcrumbs"><a href="#/">Home</a> / <span>Contact Us</span></div>
             <span class="eyebrow">Get in Touch</span>
             <h1>Let's Build Something <span class="serif-accent">Together.</span></h1>
-            <p class="lead" style="margin-top:14px;">Have a question about our packaging solutions? Connect with our team to discuss your product and packaging requirements.</p>
+            <p class="lead" style="margin-top:14px;">Have a question about our packaging solutions? Reach out to our team by email to discuss your product and packaging requirements.</p>
           </div>
         </section>
 
@@ -1956,24 +1952,19 @@
             <div class="contact-grid" style="margin-bottom:44px;">
               <div class="contact-card">
                 <div class="pillar-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <h3>Email Us</h3>
+                <p style="margin-top:6px;"><a href="mailto:info@mogenixnutritional.ca" style="color:var(--forest); font-weight:700;">info@mogenixnutritional.ca</a></p>
+                <p style="font-size:0.88rem; color:var(--muted); margin-top:8px;">All project enquiries and partnership discussions are handled directly by email.</p>
+              </div>
+              <div class="contact-card">
+                <div class="pillar-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
                 <h3>Location</h3>
-                <p style="color:var(--muted); margin-top:6px;">Ottawa, Ontario, Canada</p>
-              </div>
-              <div class="contact-card">
-                <div class="pillar-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </div>
-                <h3>Phone</h3>
-                <p style="margin-top:6px;"><a href="tel:+15199929798" style="color:var(--forest); font-weight:700;">+1 (519) 992-9798</a></p>
-              </div>
-              <div class="contact-card">
-                <div class="pillar-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <h3>Email</h3>
-                <p style="margin-top:6px;"><a href="mailto:info@mogenixnutritional.ca" style="color:var(--forest); font-weight:700;">info@mogenixnutritional.ca</a></p>
+                <p style="color:var(--forest); font-weight:600; margin-top:6px;">Ottawa, Ontario, Canada</p>
+                <p style="font-size:0.88rem; color:var(--muted); margin-top:8px;">Serving nutraceutical and natural health brands across Canada.</p>
               </div>
             </div>
 
@@ -1981,7 +1972,7 @@
               <div>
                 <span class="eyebrow">Ready to Scope a Project?</span>
                 <h2>Request a Customized <span class="serif-accent">Packaging Quote</span></h2>
-                <p>Share your product form, preferred container format, and estimated order quantity via our dedicated enquiry form.</p>
+                <p>Share your product form, preferred container option, and estimated order quantity via our dedicated enquiry form.</p>
               </div>
               <a href="#/quote" class="btn btn-sage" style="position:relative; z-index:2;">Request a Quote &rarr;</a>
             </div>
@@ -2003,7 +1994,7 @@
             <div class="legal-doc">
               <p>Mogenix Nutritionals Inc. collects contact and project information voluntarily submitted through our enquiry form to respond to enquiries and discuss packaging services.</p>
               <p>Information may be handled by service providers supporting website hosting and email delivery. We use reasonable safeguards and retain information only as needed for business and applicable legal purposes.</p>
-              <p>To request access, correction, or raise a privacy concern, contact us through our published business contact details in Ottawa, Ontario, Canada (<a href="tel:+15199929798" style="color:var(--forest); font-weight:600;">+1 519-992-9798</a>).</p>
+              <p>To request access, correction, or raise a privacy concern, contact us by email at <a href="mailto:info@mogenixnutritional.ca" style="color:var(--forest); font-weight:600;">info@mogenixnutritional.ca</a>.</p>
               <div class="legal-note">Draft for review prior to final public launch — confirm service processors, retention schedule, analytics/cookies, and effective date.</div>
             </div>
           </div>
@@ -2059,10 +2050,10 @@
         html = renderCapabilityDetail(slug);
         activeNav = "/capabilities";
         pageTitle = cap ? `${cap.name} Contract Packaging | Mogenix Nutritionals` : "Packaging Capabilities | Mogenix Nutritionals";
-      } else if (hash === "/formats") {
-        html = renderFormats();
-        activeNav = "/formats";
-        pageTitle = "Packaging Formats | Mogenix Nutritionals";
+      } else if (hash === "/packaging-options" || hash === "/formats") {
+        html = renderPackagingOptions();
+        activeNav = "/capabilities";
+        pageTitle = "Packaging Options | Mogenix Nutritionals";
       } else if (hash === "/quote") {
         html = renderQuote();
         activeNav = "/quote";
