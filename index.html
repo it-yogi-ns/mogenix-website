@@ -155,6 +155,11 @@
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(23, 69, 55, 0.28);
     }
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
     .btn-sage {
       background: var(--sage);
       color: var(--forest-dark);
@@ -330,9 +335,7 @@
       background: var(--sage);
       flex-shrink: 0;
     }
-    .hero-visual {
-      position: relative;
-    }
+    .hero-visual { position: relative; }
     .hero-photo-frame {
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -643,6 +646,18 @@
     .field.has-error input,
     .field.has-error select { border-color: #b42318; }
     .field.has-error .field-error { display: block; }
+
+    .form-alert-error {
+      display: none;
+      background: #fef3f2;
+      border: 1px solid #fecdca;
+      color: #b42318;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .form-alert-error.visible { display: block; }
 
     .pill-selector {
       display: flex;
@@ -961,10 +976,15 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION: Set FORM_ENDPOINT (e.g., Formspree / Web3Forms URL) once
-    // info@mogenixnutritional.ca is active to enable live email delivery.
+    // LIVE FORM DELIVERY CONFIGURATION
+    // Option A (Recommended): Paste your free Web3Forms Access Key from https://web3forms.com
+    // Option B: Paste your Formspree endpoint URL (e.g., "https://formspree.io/f/xxxxxxxx")
+    // When both are empty, the form runs in preview/demo mode for client review.
     // =========================================================================
-    const FORM_ENDPOINT = "";
+    const FORM_CONFIG = {
+      web3formsAccessKey: "",
+      formspreeEndpoint: ""
+    };
 
     const CAPABILITIES = [
       {
@@ -1066,11 +1086,16 @@
       }
     ];
 
-    // Pre-selected quote state carried across routes
     const quoteDraft = {
       productType: "",
       packagingFormat: ""
     };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
     function renderLogoSVG(theme = "light") {
       const textMain = theme === "dark" ? "#FFFFFF" : "#174537";
@@ -1092,7 +1117,6 @@
     document.getElementById("footer-logo").innerHTML = renderLogoSVG("dark");
     document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
-    // Navigation helpers
     function goToQuote(productType = "", packagingFormat = "") {
       if (productType) quoteDraft.productType = productType;
       if (packagingFormat) quoteDraft.packagingFormat = packagingFormat;
@@ -1116,7 +1140,6 @@
       document.getElementById("site-header").classList.toggle("scrolled", window.scrollY > 12);
     });
 
-    // Views
     function renderHome() {
       return `
         <section class="hero">
@@ -1505,8 +1528,10 @@
         <section class="section">
           <div class="container quote-layout">
             <div class="form-card" id="quote-form-wrapper">
+              <div class="form-alert-error" id="form-error-banner" role="alert"></div>
               <form id="quote-form" novalidate>
                 <input type="text" name="website_url" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" aria-hidden="true" />
 
                 <div class="form-grid">
                   <div class="field full" id="field-productType">
@@ -1601,6 +1626,50 @@
       `;
     }
 
+    async function deliverEnquiry(payload) {
+      if (FORM_CONFIG.web3formsAccessKey) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: FORM_CONFIG.web3formsAccessKey,
+            subject: `New Packaging Quote Enquiry — ${payload.companyName} (${payload.productType})`,
+            from_name: "Mogenix Nutritionals Website",
+            replyto: payload.email,
+            botcheck: false,
+            "Full Name": payload.fullName,
+            "Company Name": payload.companyName,
+            "Business Email": payload.email,
+            "Phone Number": payload.phone || "Not provided",
+            "Product Type": payload.productType,
+            "Packaging Format": payload.packagingFormat,
+            "Estimated Order Quantity": payload.quantity,
+            "Project Description": payload.description || "None provided"
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms delivery failed");
+        return;
+      }
+
+      if (FORM_CONFIG.formspreeEndpoint) {
+        const res = await fetch(FORM_CONFIG.formspreeEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `New Packaging Quote Enquiry — ${payload.companyName} (${payload.productType})`,
+            _replyto: payload.email,
+            ...payload
+          })
+        });
+        if (!res.ok) throw new Error("Formspree delivery failed");
+        return;
+      }
+
+      // Preview mode when no key/endpoint is configured yet
+      console.info("[Mogenix Quote Form — Preview Mode] Configure FORM_CONFIG in index.html to enable live email delivery.", payload);
+    }
+
     function bindQuoteInteractions() {
       const form = document.getElementById("quote-form");
       if (!form) return;
@@ -1608,6 +1677,7 @@
       const productInput = document.getElementById("input-productType");
       const formatInput = document.getElementById("input-packagingFormat");
       const qtyInput = document.getElementById("input-quantity");
+      const errorBanner = document.getElementById("form-error-banner");
 
       document.querySelectorAll("#product-pills .pill-option").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1639,7 +1709,9 @@
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (form.website_url.value) return; // Honeypot spam check
+        errorBanner.classList.remove("visible");
+
+        if (form.website_url.value || form.botcheck.checked) return;
 
         let valid = true;
         const fullName = document.getElementById("input-fullName").value.trim();
@@ -1676,27 +1748,19 @@
         };
 
         try {
-          if (FORM_ENDPOINT) {
-            const res = await fetch(FORM_ENDPOINT, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Accept": "application/json" },
-              body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error("Submission failed");
-          }
-
+          await deliverEnquiry(payload);
           document.getElementById("quote-form-wrapper").innerHTML = `
             <div class="success-box" role="status">
               <span class="eyebrow">Enquiry Received</span>
-              <h3>Thank You, ${fullName}</h3>
+              <h3>Thank You, ${escapeHtml(fullName)}</h3>
               <p style="color:var(--ink); margin-bottom:20px;">
                 Thank you for contacting Mogenix Nutritionals. We have received your packaging enquiry and look forward to discussing your project. A member of our team will contact you.
               </p>
               <div style="background:var(--white); border-radius:12px; padding:18px; border:1px solid var(--border); font-size:0.9rem; margin-bottom:22px;">
-                <div><strong>Company:</strong> ${companyName}</div>
-                <div><strong>Product Type:</strong> ${payload.productType}</div>
-                <div><strong>Packaging Format:</strong> ${payload.packagingFormat}</div>
-                <div><strong>Estimated Quantity:</strong> ${payload.quantity}</div>
+                <div><strong>Company:</strong> ${escapeHtml(companyName)}</div>
+                <div><strong>Product Type:</strong> ${escapeHtml(payload.productType)}</div>
+                <div><strong>Packaging Format:</strong> ${escapeHtml(payload.packagingFormat)}</div>
+                <div><strong>Estimated Quantity:</strong> ${escapeHtml(payload.quantity)}</div>
               </div>
               <a href="#/" class="btn btn-primary btn-sm">Return to Homepage</a>
             </div>
@@ -1704,7 +1768,8 @@
         } catch (err) {
           submitBtn.disabled = false;
           submitBtn.textContent = "Submit Enquiry →";
-          alert("We couldn't submit your enquiry right now. Please call us at +1 (519) 992-9798 or try again.");
+          errorBanner.innerHTML = `We couldn't deliver your enquiry right now. Please try again or call us directly at <a href="tel:+15199929798" style="text-decoration:underline; font-weight:700;">+1 (519) 992-9798</a>.`;
+          errorBanner.classList.add("visible");
         }
       });
     }
@@ -1801,7 +1866,6 @@
       `;
     }
 
-    // Router
     function router() {
       closeMobileMenu();
       const hash = window.location.hash.replace(/^#/, "") || "/";
