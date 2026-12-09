@@ -1006,50 +1006,49 @@
       formspreeEndpoint: ""
     };
 
-    // Verified Pexels CDN photography
+    // 100% label-free, blank-container & loose-formulation Pexels CDN photography
     const IMAGES = {
       hero: "https://images.pexels.com/photos/4492112/pexels-photo-4492112.jpeg?auto=compress&cs=tinysrgb&w=1200",
-      about: "https://images.pexels.com/photos/13779107/pexels-photo-13779107.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      about: "https://images.pexels.com/photos/13779106/pexels-photo-13779106.jpeg?auto=compress&cs=tinysrgb&w=1000",
       capsules: "https://images.pexels.com/photos/14744699/pexels-photo-14744699.jpeg?auto=compress&cs=tinysrgb&w=1000",
       tablets: "https://images.pexels.com/photos/13787564/pexels-photo-13787564.jpeg?auto=compress&cs=tinysrgb&w=1000",
       softgels: "https://images.pexels.com/photos/16776311/pexels-photo-16776311.jpeg?auto=compress&cs=tinysrgb&w=1000",
-      softgelsFallback: "https://images.pexels.com/photos/13534598/pexels-photo-13534598.jpeg?auto=compress&cs=tinysrgb&w=1000",
-      powders: "https://images.pexels.com/photos/5078582/pexels-photo-5078582.jpeg?auto=compress&cs=tinysrgb&w=1000",
-      liquids: "https://images.pexels.com/photos/40557468/pexels-photo-40557468.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      softgelsFallback: "https://images.pexels.com/photos/13534601/pexels-photo-13534601.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      powders: "https://images.pexels.com/photos/8282240/pexels-photo-8282240.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      liquids: "https://images.pexels.com/photos/8054405/pexels-photo-8054405.jpeg?auto=compress&cs=tinysrgb&w=1000",
       formatHdpe: "https://images.pexels.com/photos/4492112/pexels-photo-4492112.jpeg?auto=compress&cs=tinysrgb&w=900",
       formatPet: "https://images.pexels.com/photos/35909808/pexels-photo-35909808.jpeg?auto=compress&cs=tinysrgb&w=900",
       formatJar: "https://images.pexels.com/photos/8066772/pexels-photo-8066772.jpeg?auto=compress&cs=tinysrgb&w=900"
     };
 
-    // Clean branded SVG fallback so an image never shows a broken icon
-    function makeFallbackDataUri(label) {
-      const safe = String(label || "Mogenix Packaging").replace(/[&<>"]/g, "");
+    // Completely blank bottle SVG fallback (zero labels or text)
+    function makeFallbackDataUri() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
         <defs>
           <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#EAF1E7"/>
             <stop offset="100%" stop-color="#D7E5D1"/>
           </linearGradient>
+          <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="82%" stop-color="#F8F7F2"/>
+            <stop offset="100%" stop-color="#E5EAE3"/>
+          </linearGradient>
         </defs>
         <rect width="800" height="600" fill="url(#bg)"/>
-        <circle cx="650" cy="110" r="140" fill="#9AB987" fill-opacity="0.22"/>
-        <circle cx="150" cy="490" r="120" fill="#174537" fill-opacity="0.08"/>
-        <g transform="translate(320, 175)">
-          <rect x="35" y="0" width="90" height="28" rx="8" fill="#174537"/>
-          <rect x="15" y="28" width="130" height="175" rx="22" fill="#FFFFFF" stroke="#9AB987" stroke-width="4"/>
-          <rect x="30" y="75" width="100" height="72" rx="10" fill="#EAF1E7"/>
-          <path d="M58 118V96l11 11 11-11v22" fill="none" stroke="#174537" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M74 100c1-6 7-8 11-7-1 6-4 10-10 10-1 0-1-1-1-3z" fill="#9AB987"/>
+        <ellipse cx="400" cy="442" rx="115" ry="18" fill="#174537" fill-opacity="0.12"/>
+        <g transform="translate(310, 155)">
+          <rect x="40" y="0" width="100" height="36" rx="10" fill="#E8ECE6" stroke="#C5D4C0" stroke-width="2.5"/>
+          <rect x="15" y="36" width="150" height="240" rx="28" fill="url(#bottle)" stroke="#C5D4C0" stroke-width="2.5"/>
         </g>
-        <text x="400" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#174537">${safe}</text>
-        <text x="400" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2" fill="#4b5d56">MOGENIX NUTRITIONALS</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
+    // Completely blank matte stand-up pouch illustration (zero labels or text)
     function pouchIllustrationSvg() {
       return `
-        <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stand-up resealable supplement pouch">
+        <svg viewBox="0 0 400 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blank unbranded stand-up resealable supplement pouch">
           <defs>
             <linearGradient id="pouchBg" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#EAF1E7"/>
@@ -1057,34 +1056,28 @@
             </linearGradient>
             <linearGradient id="pouchBody" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="85%" stop-color="#F8F7F2"/>
-              <stop offset="100%" stop-color="#E8ECE6"/>
+              <stop offset="78%" stop-color="#F8F7F2"/>
+              <stop offset="100%" stop-color="#E4E9E2"/>
             </linearGradient>
           </defs>
           <rect width="400" height="250" fill="url(#pouchBg)"/>
-          <ellipse cx="200" cy="214" rx="76" ry="11" fill="#174537" fill-opacity="0.12"/>
-          <path d="M138 36 L262 36 L276 208 Q277 215 268 215 L132 215 Q123 215 124 208 Z" fill="url(#pouchBody)" stroke="#C6D6C1" stroke-width="2.5"/>
-          <line x1="139" y1="54" x2="261" y2="54" stroke="#9AB987" stroke-width="2" stroke-dasharray="4 3"/>
-          <path d="M127 166 Q185 152 273 176 L276 208 Q277 215 268 215 L132 215 Q123 215 124 208 Z" fill="#174537"/>
-          <path d="M126 178 Q195 162 274 188 L275 198 Q195 174 125 190 Z" fill="#9AB987" fill-opacity="0.55"/>
-          <g transform="translate(178, 84)">
-            <path d="M4 28V6l11 11 11-11v22" fill="none" stroke="#174537" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 10c1.2-6 7.5-8.5 12-7.2-.8 6-4.5 10-10.5 10-.8 0-1.5-1.2-1.5-2.8z" fill="#9AB987"/>
-          </g>
-          <text x="200" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#174537">STAND-UP POUCH</text>
-          <text x="200" y="147" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" fill="#4b5d56">RESEALABLE BARRIER</text>
+          <ellipse cx="200" cy="214" rx="82" ry="12" fill="#174537" fill-opacity="0.11"/>
+          <path d="M134 32 L266 32 L280 206 Q281 214 271 214 L129 214 Q119 214 120 206 Z" fill="url(#pouchBody)" stroke="#C6D6C1" stroke-width="2.2"/>
+          <line x1="136" y1="52" x2="264" y2="52" stroke="#C6D6C1" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="136" y1="57" x2="264" y2="57" stroke="#DCE5DC" stroke-width="1.2"/>
+          <path d="M148 32 L144 214" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="5"/>
         </svg>
       `;
     }
 
-    function handleImgError(img, label, backupUrl) {
+    function handleImgError(img, backupUrl) {
       if (backupUrl && !img.dataset.triedBackup) {
         img.dataset.triedBackup = "1";
         img.src = backupUrl;
         return;
       }
       img.onerror = null;
-      img.src = makeFallbackDataUri(label);
+      img.src = makeFallbackDataUri();
     }
 
     const CAPABILITIES = [
@@ -1248,7 +1241,7 @@
 
     function renderFormatThumb(f) {
       if (f.svg) return `<div class="format-thumb">${f.svg}</div>`;
-      return `<div class="format-thumb"><img src="${f.image}" alt="${f.name} packaging format" loading="lazy" onerror="handleImgError(this, '${f.name}')" /></div>`;
+      return `<div class="format-thumb"><img src="${f.image}" alt="Blank unbranded ${f.name}" loading="lazy" onerror="handleImgError(this)" /></div>`;
     }
 
     function renderHome() {
@@ -1272,7 +1265,7 @@
 
             <div class="hero-visual">
               <div class="hero-photo-frame">
-                <img src="${IMAGES.hero}" alt="Unbranded white nutraceutical supplement bottle on warm neutral surface" onerror="handleImgError(this, 'Contract Packaging')" />
+                <img src="${IMAGES.hero}" alt="Blank unbranded white nutraceutical supplement bottle on warm neutral surface" onerror="handleImgError(this)" />
               </div>
               <div class="hero-floating-card">
                 <strong>Built for Natural Health Brands</strong>
@@ -1314,7 +1307,7 @@
         <section class="section bg-white">
           <div class="container split">
             <div class="photo-card">
-              <img src="${IMAGES.about}" alt="White nutraceutical supplement bottle with capsules on neutral backdrop" onerror="handleImgError(this, 'About Mogenix')" />
+              <img src="${IMAGES.about}" alt="Unlabeled white supplement bottle beside loose capsules on a clean neutral surface" onerror="handleImgError(this)" />
             </div>
             <div>
               <span class="eyebrow">About Us</span>
@@ -1348,7 +1341,7 @@
               ${CAPABILITIES.map(c => `
                 <a href="#/capabilities/${c.slug}" class="cap-card">
                   <div class="cap-thumb">
-                    <img src="${c.image}" alt="${c.name} contract packaging" loading="lazy" onerror="handleImgError(this, '${c.name}', '${c.backupImage || ''}')" />
+                    <img src="${c.image}" alt="Unbranded ${c.name} contract packaging" loading="lazy" onerror="handleImgError(this, '${c.backupImage || ''}')" />
                   </div>
                   <div class="cap-body">
                     <h3>${c.name}</h3>
@@ -1472,7 +1465,7 @@
               <a href="#/contact" class="btn btn-primary">Connect With Us &rarr;</a>
             </div>
             <div class="photo-card">
-              <img src="${IMAGES.about}" alt="Nutraceutical supplement bottle and capsules" onerror="handleImgError(this, 'About Mogenix')" />
+              <img src="${IMAGES.about}" alt="Blank white supplement bottle and loose capsules" onerror="handleImgError(this)" />
             </div>
           </div>
         </section>
@@ -1480,7 +1473,7 @@
         <section class="section bg-sage-soft">
           <div class="container split">
             <div class="photo-card">
-              <img src="${IMAGES.capsules}" alt="Close-up of nutraceutical capsules representing packaging quality and precision" onerror="handleImgError(this, 'Quality Focus')" />
+              <img src="${IMAGES.capsules}" alt="Unbranded white bottle and nutraceutical capsules" onerror="handleImgError(this)" />
             </div>
             <div>
               <span class="eyebrow">Our Commitment to Quality</span>
@@ -1520,7 +1513,7 @@
               ${CAPABILITIES.map(c => `
                 <div class="cap-card">
                   <a href="#/capabilities/${c.slug}" class="cap-thumb">
-                    <img src="${c.image}" alt="${c.name} packaging" loading="lazy" onerror="handleImgError(this, '${c.name}', '${c.backupImage || ''}')" />
+                    <img src="${c.image}" alt="Unbranded ${c.name} packaging" loading="lazy" onerror="handleImgError(this, '${c.backupImage || ''}')" />
                   </a>
                   <div class="cap-body">
                     <h3>${c.name}</h3>
@@ -1557,7 +1550,7 @@
         <section class="section bg-white">
           <div class="container split">
             <div class="photo-card">
-              <img src="${cap.image}" alt="${cap.name} nutraceutical contract packaging" onerror="handleImgError(this, '${cap.name}', '${cap.backupImage || ''}')" />
+              <img src="${cap.image}" alt="Unbranded ${cap.name} nutraceutical contract packaging" onerror="handleImgError(this, '${cap.backupImage || ''}')" />
             </div>
             <div>
               <h2 style="margin-bottom:14px;">Tailored to Your Brand Requirements</h2>
@@ -1586,7 +1579,7 @@
               ${others.map(o => `
                 <a href="#/capabilities/${o.slug}" class="format-card">
                   <div class="format-thumb">
-                    <img src="${o.image}" alt="${o.name} packaging" loading="lazy" onerror="handleImgError(this, '${o.name}', '${o.backupImage || ''}')" />
+                    <img src="${o.image}" alt="Unbranded ${o.name} packaging" loading="lazy" onerror="handleImgError(this, '${o.backupImage || ''}')" />
                   </div>
                   <div class="format-body">
                     <h3>${o.name}</h3>
